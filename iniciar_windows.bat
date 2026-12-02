@@ -1,4 +1,12 @@
+
 @echo off
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+cd /d "%~dp0"
+
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" -m streamlit run app.py
+) else (
+    py -m streamlit run app.py
+)
+
 pause
+

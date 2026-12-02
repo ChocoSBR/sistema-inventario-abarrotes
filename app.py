@@ -296,7 +296,7 @@ with st.sidebar:
     st.divider()
     pagina = st.radio("Navegación", PAGINAS, label_visibility="collapsed")
     st.divider()
-    st.caption("PROTITIPO ACADÉMICO")
+    st.caption("PROTOTIPO ACADÉMICO")
     st.markdown("Control sencillo para tiendas de abarrotes.")
     st.divider()
     st.toggle("🌙 Modo oscuro", key="modo_oscuro", help="Cambiar entre apariencia clara y oscura")

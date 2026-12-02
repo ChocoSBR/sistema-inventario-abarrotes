@@ -1,26 +1,26 @@
-# 🪻 JacaStock by Jacaranda Labs
+# 🪻 JacaStock | Jacaranda Labs
 
 **Sistema de inventario para pequeñas tiendas de abarrotes**  
 **Eslogan:** Organiza tu inventario, mejora tu negocio.  
-**Proyecto:** Introducción a la Economía (1413) · Grupo 9 · UNAM
+-**Proyecto:** Introducción a la Economía (1413) · Grupo 9 · UNAM
 
 ## Descripción
 
-JacaStock es un prototipo académico desarrollado por Jacaranda Labs para facilitar el control básico del inventario en tiendas de abarrotes. Permite registrar productos y movimientos de mercancía, consultar existencias y generar reportes. El proyecto también incluye una propuesta de negocio y su análisis económico.
+JacaStock es un prototipo académico desarrollado como parte de la propuesta de Jacaranda Labs. Busca facilitar el control básico del inventario en tiendas de abarrotes mediante el registro de productos, entradas y salidas de mercancía, consulta de existencias, alertas y reportes.
 
-Este repositorio reúne el código fuente, las pruebas automatizadas, la documentación técnica y la presentación comercial. El trabajo está organizado para que los integrantes del equipo puedan revisar y actualizar sus respectivas áreas.
+Este repositorio contiene el código fuente, las pruebas automatizadas y los archivos necesarios para ejecutar el programa. El informe técnico y económico y la presentación comercial son materiales del proyecto que se entregan por separado.
 
 ## Requisitos
 
 - Python 3.10 o posterior.
-- Dependencias indicadas en `requirements.txt`.
+- Las dependencias indicadas en `requirements.txt`.
 - Un navegador web para abrir la interfaz local de Streamlit.
 
 ## Instalación y ejecución
 
-Abrir una terminal en la carpeta principal del proyecto.
+Abre una terminal en la carpeta principal del proyecto, donde se encuentra `app.py`.
 
-**Windows (PowerShell):**
+### Windows (PowerShell)
 
 ```powershell
 py -m venv .venv
@@ -29,9 +29,11 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Si el comando `py` no está disponible, puede utilizarse `python` si está configurado en el sistema. Si PowerShell bloquea la activación, puede usarse `cmd` con `.venv\Scripts\activate.bat`.
+Si `py` no está disponible, utiliza `python` si está configurado en Windows. Si PowerShell impide activar el entorno virtual, puedes usar la terminal **Símbolo del sistema (CMD)** y ejecutar `.venv\Scripts\activate.bat`.
 
-**macOS o Linux:**
+**Inicio rápido en Windows:** después de instalar las dependencias, también puedes ejecutar `iniciar_windows.bat`. Este archivo utiliza el entorno virtual `.venv` si existe y abre Streamlit. No necesita volver a instalar los paquetes cada vez que se usa el programa.
+
+### macOS o Linux
 
 ```bash
 python3 -m venv .venv
@@ -40,67 +42,71 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Streamlit mostrará una dirección local, generalmente <http://localhost:8501>. La aplicación se ejecuta en la computadora en la que se inicia; no está publicada como servicio en Internet.
+Streamlit muestra una dirección local, normalmente <http://localhost:8501>. La aplicación funciona en la computadora donde se inicia; no está publicada como servicio en Internet. Una vez instaladas las dependencias, no necesita una conexión permanente para trabajar con la base de datos local.
 
 ### Datos de demostración
 
-Si se requiere preparar **una base de prueba**, puede ejecutarse:
+Para preparar datos ficticios de prueba, puede ejecutarse:
 
 ```powershell
 python cargar_demo.py
 ```
 
-Este paso es **opcional** y debe hacerse únicamente después de revisar el estado de la base de datos. No es necesario repetirlo cada vez que se abre el sistema. Los datos de demostración son ficticios.
+Este paso es **opcional**. Antes de utilizarlo, revisa el estado de la base de datos y conserva una copia de cualquier información que quieras mantener. No es necesario ejecutarlo cada vez que abras el sistema.
 
 ## Funciones del prototipo
 
-- Alta, edición y consulta de productos.
-- Archivo y reactivación de productos, conservando el historial.
+- Registro, edición y consulta de productos.
+- Archivo y reactivación de productos sin perder su historial.
 - Registro de entradas y salidas de mercancía.
-- Validación para impedir salidas superiores a las existencias disponibles.
-- Visualización del saldo que quedará después de registrar un movimiento.
+- Validación para impedir ventas superiores a las existencias disponibles.
+- Vista previa del saldo que quedará después de cada movimiento.
 - Alertas de existencias bajas.
-- Historial con precio unitario, total de venta, notas y existencias posteriores al movimiento.
-- Confirmaciones visibles después de operaciones exitosas.
-- Exportación de inventario y movimientos en CSV.
+- Historial con importes, notas y existencias posteriores a los movimientos.
+- Mensajes de confirmación después de las operaciones.
+- Descarga del inventario y los movimientos en archivos CSV.
+- Interfaz con modos claro y oscuro, seleccionables desde la barra lateral.
 
-Los importes se almacenan internamente en centavos enteros para evitar errores de redondeo; en la interfaz se muestran en pesos mexicanos.
+Los importes se almacenan internamente en centavos enteros y se muestran en pesos mexicanos en la interfaz.
 
 ## Pruebas
 
-Desde la carpeta principal, ejecutar:
+Desde la carpeta principal, con las dependencias instaladas, ejecuta:
 
-```bash
+```powershell
 python -m pytest -q
 ```
 
-Las pruebas automatizadas comprueban reglas del inventario, incluidas validaciones de cantidades, conservación de registros y recuperación de saldos históricos. También es necesario realizar pruebas manuales de la interfaz y documentar los resultados observados.
+El conjunto de pruebas automatizadas incluye validaciones de cantidades, entradas, salidas, archivo y reactivación de productos, conservación del historial y comprobación de saldos. En la revisión del prototipo se aprobaron **14 pruebas automatizadas**. Estas pruebas revisan la lógica del inventario; la interfaz también debe comprobarse manualmente.
 
 ## Organización del repositorio
 
 | Ruta | Contenido |
 | --- | --- |
-| `app.py` | Interfaz web desarrollada en Streamlit |
-| `src/inventario.py` | Lógica de inventario y persistencia SQLite |
-| `cargar_demo.py` | Carga opcional de datos ficticios |
-| `datos/` | Base de datos local; debe respaldarse antes de actualizar |
-| `tests/` | Pruebas automatizadas |
-| `assets/` y `.streamlit/` | Recursos visuales y configuración |
-| `presentacion/` | Presentación comercial editable |
-| `exposicion/` | Material de apoyo para la defensa oral |
-| `docs/` | Bitácora, materiales de investigación y pruebas de usuario |
+| `app.py` | Interfaz del programa con Streamlit. |
+| `src/inventario.py` | Operaciones de inventario y almacenamiento con SQLite. |
+| `cargar_demo.py` | Preparación opcional de datos ficticios. |
+| `datos/` | Directorio para los datos locales de la aplicación. |
+| `tests/` | Pruebas automatizadas con `pytest`. |
+| `assets/` | Logotipo, iconos y otros recursos gráficos. |
+| `.streamlit/` | Configuración visual de Streamlit. |
+| `iniciar_windows.bat` | Inicio rápido del programa en Windows. |
+| `requirements.txt` | Dependencias de Python. |
+| `.gitignore` | Exclusiones de archivos locales y temporales en Git. |
+
+La documentación del informe y la presentación se comparten por separado; no se requieren para ejecutar el sistema.
 
 ## Trabajo en equipo
 
-Cada integrante debe mantener actualizados sus entregables y registrar cambios relevantes en el repositorio. Para proponer cambios al código o la documentación se recomienda utilizar ramas, describir los cambios en los commits y revisar las modificaciones antes de incorporarlas a la rama principal. El informe y la exposición deben reflejar las funciones que efectivamente se hayan probado.
+Los cambios del proyecto se gestionan mediante Git y GitHub. Se recomienda describir brevemente las modificaciones en los commits y revisar los cambios antes de integrarlos a la rama principal. La documentación y la exposición deben corresponder a las funciones realmente implementadas.
 
 ## Alcance y limitaciones
 
-JacaStock es un **prototipo local**, no un servicio comercial listo para clientes. No incluye facturación electrónica, pagos, inicio de sesión por usuario, gestión de caducidades ni respaldo automático. Una versión comercial requeriría mejoras técnicas y pruebas adicionales.
+JacaStock es un **prototipo local**, no un servicio comercial disponible para clientes. No incluye facturación electrónica, pagos, cuentas de usuario, control de caducidades ni respaldos automáticos. Una versión comercial requeriría mejoras técnicas, medidas de seguridad y nuevas pruebas.
 
-Las cifras de inversión, precio, elasticidad y rentabilidad incluidas en el informe corresponden a **escenarios académicos**, no a ventas o encuestas confirmadas. Las entrevistas, pruebas de uso y capturas del sistema deberán documentarse con evidencia real.
+Las cifras de inversión, precio, demanda y rentabilidad incluidas en el informe son **estimaciones académicas**, no resultados de ventas o encuestas. Durante el desarrollo se realizaron pruebas automatizadas y se obtuvieron capturas del funcionamiento. Las entrevistas y pruebas de uso con propietarios de tiendas se consideran para una etapa posterior.
 
-**Protección de datos:** no subir al repositorio bases de datos con información personal o comercial sensible. Guardar respaldos de trabajo fuera de los archivos que se publiquen.
+**Protección de datos:** no se deben publicar bases de datos con información personal o comercial sensible. Los respaldos de trabajo deben mantenerse fuera de los archivos compartidos públicamente.
 
 ## Identidad del proyecto
 
