@@ -100,8 +100,7 @@ El conjunto de pruebas automatizadas incluye validaciones de cantidades, entrada
 | `.gitignore` | Exclusiones de archivos locales y temporales en Git. |
 | `docs/` | Informe técnico y económico del proyecto en PDF. |
 | `presentacion/` | Presentación comercial de JacaStock en PDF. |
-
-La documentación del informe y la presentación se comparten por separado; no se requieren para ejecutar el sistema.
+      
 
 ## Trabajo en equipo
 
