@@ -2,13 +2,18 @@
 
 **Sistema de inventario para pequeñas tiendas de abarrotes**  
 **Eslogan:** Organiza tu inventario, mejora tu negocio.  
--**Proyecto:** Introducción a la Economía (1413) · Grupo 9 · UNAM
+**Proyecto:** Introducción a la Economía (1413) · Grupo 9 · UNAM
 
 ## Descripción
 
 JacaStock es un prototipo académico desarrollado como parte de la propuesta de Jacaranda Labs. Busca facilitar el control básico del inventario en tiendas de abarrotes mediante el registro de productos, entradas y salidas de mercancía, consulta de existencias, alertas y reportes.
 
-Este repositorio contiene el código fuente, las pruebas automatizadas y los archivos necesarios para ejecutar el programa. El informe técnico y económico y la presentación comercial son materiales del proyecto que se entregan por separado.
+Este repositorio contiene el código fuente de JacaStock,
+las pruebas automatizadas y los archivos necesarios para
+ejecutar el programa. También incluye el informe técnico
+y económico en `docs/` y la presentación comercial
+en `presentacion/`.
+
 
 ## Requisitos
 
@@ -93,6 +98,8 @@ El conjunto de pruebas automatizadas incluye validaciones de cantidades, entrada
 | `iniciar_windows.bat` | Inicio rápido del programa en Windows. |
 | `requirements.txt` | Dependencias de Python. |
 | `.gitignore` | Exclusiones de archivos locales y temporales en Git. |
+| `docs/` | Informe técnico y económico del proyecto en PDF. |
+| `presentacion/` | Presentación comercial de JacaStock en PDF. |
 
 La documentación del informe y la presentación se comparten por separado; no se requieren para ejecutar el sistema.
 
